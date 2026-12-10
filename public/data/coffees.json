@@ -1,0 +1,121 @@
+{
+  "categories": [
+    { "id": "all", "name": "Hamısı" },
+    { "id": "espresso", "name": "Espresso" },
+    { "id": "milk", "name": "Südlü qəhvələr" },
+    { "id": "iced", "name": "Soyuq qəhvələr" },
+    { "id": "special", "name": "Xüsusi" },
+    { "id": "tea", "name": "Çay & Matcha" },
+    { "id": "desserts", "name": "Şirniyyatlar" }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "Classic Espresso",
+      "categoryId": "espresso",
+      "category": "Espresso",
+      "price": 3.5,
+      "size": "30 ml",
+      "image": "/images/espresso.jpg",
+      "isPopular": true,
+      "inStock": true,
+      "description": "Təzə qovrulmuş 100% Arabica dənələrindən klassik güclü dad."
+    },
+    {
+      "id": 2,
+      "name": "Cappuccino",
+      "categoryId": "milk",
+      "category": "Südlü qəhvələr",
+      "price": 5.5,
+      "size": "220 ml",
+      "image": "/images/cappuccino.jpg",
+      "isPopular": true,
+      "inStock": true,
+      "description": "Espresso, isti süd və qalın məxməri süd köpüyünün harmoniyası."
+    },
+    {
+      "id": 3,
+      "name": "Caffè Latte",
+      "categoryId": "milk",
+      "category": "Südlü qəhvələr",
+      "price": 6.0,
+      "size": "300 ml",
+      "image": "/images/latte.jpg",
+      "isPopular": true,
+      "inStock": true,
+      "description": "Yumşaq süd dadı ilə tamamlanan balanslı gündəlik seçim."
+    },
+    {
+      "id": 4,
+      "name": "Iced Latte",
+      "categoryId": "iced",
+      "category": "Soyuq qəhvələr",
+      "price": 6.5,
+      "size": "350 ml",
+      "image": "/images/iced-latte.jpg",
+      "isPopular": true,
+      "inStock": true,
+      "description": "Buz kubları və soyuq süd ilə sərinləşdirici espresso dadı."
+    },
+    {
+      "id": 5,
+      "name": "Caramel Macchiato",
+      "categoryId": "special",
+      "category": "Xüsusi",
+      "price": 7.0,
+      "size": "300 ml",
+      "image": "/images/caramel-macchiato.jpg",
+      "isPopular": true,
+      "inStock": true,
+      "description": "Vanilli süd köpüyü üzərində espresso və karamel sousu."
+    },
+    {
+      "id": 6,
+      "name": "Matcha Latte",
+      "categoryId": "tea",
+      "category": "Çay & Matcha",
+      "price": 7.2,
+      "size": "260 ml",
+      "image": "/images/matcha-latte.jpg",
+      "isPopular": true,
+      "inStock": true,
+      "description": "Yapon yaşıl matcha tozu və kremli südlə hazırlanan enerji içkisi."
+    },
+    {
+      "id": 7,
+      "name": "Giləmeyvəli Çay",
+      "categoryId": "tea",
+      "category": "Çay & Matcha",
+      "price": 5.0,
+      "size": "350 ml",
+      "image": "/images/berry-tea.jpg",
+      "isPopular": false,
+      "inStock": true,
+      "description": "Təzə moruq, nanə və ətirli çay yarpaqlarından isti meyvəli dəmləmə."
+    },
+    {
+      "id": 8,
+      "name": "San Sebastian Cheesecake",
+      "categoryId": "desserts",
+      "category": "Şirniyyatlar",
+      "price": 8.5,
+      "size": "180 q",
+      "image": "/images/cheesecake.jpg",
+      "isPopular": true,
+      "inStock": true,
+      "description": "Krem pendirli, üzəri yüngül karamelizə olunmuş yumşaq desert."
+    },
+    {
+      "id": 9,
+      "name": "Şokoladlı Kruassan",
+      "categoryId": "desserts",
+      "category": "Şirniyyatlar",
+      "price": 4.8,
+      "size": "110 q",
+      "image": "/images/croissant.jpg",
+      "isPopular": false,
+      "inStock": true,
+      "description": "Xırtıldayan kərə yağlı xəmir içində əridilmiş tünd şokolad."
+    }
+  ]
+}

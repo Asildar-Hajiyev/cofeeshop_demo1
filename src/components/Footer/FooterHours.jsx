@@ -1,0 +1,26 @@
+import { OPENING_HOURS } from "./footerData";
+
+function FooterHours() {
+  return (
+    <div>
+      <h3 className="text-sm font-bold tracking-wide text-[#2c1810] uppercase dark:text-[#f5ebe0]">
+        İş saatları
+      </h3>
+      <ul className="mt-4 flex flex-col gap-2.5 text-sm">
+        {OPENING_HOURS.map((item) => (
+          <li
+            key={item.day}
+            className="flex flex-col gap-0.5 text-[#5c4030] dark:text-[#c7b3a1]"
+          >
+            <span className="font-medium text-[#2c1810] dark:text-[#e6d5c3]">
+              {item.day}
+            </span>
+            <span>{item.time}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default FooterHours;
