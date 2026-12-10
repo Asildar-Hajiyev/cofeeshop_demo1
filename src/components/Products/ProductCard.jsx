@@ -1,6 +1,8 @@
 import { useState } from "react";
+import { useTranslation } from "../../i18n/useTranslation";
 
 function ProductCard({ product, onSelect }) {
+  const { t } = useTranslation();
   const [hasImageError, setHasImageError] = useState(false);
   const isAvailable = product.inStock !== false;
 
@@ -45,7 +47,7 @@ function ProductCard({ product, onSelect }) {
           </span>
           {!isAvailable && (
             <span className="inline-flex items-center rounded-sm border border-[#dfd1c0]/90 bg-[#2c1810]/85 px-2.5 py-1 text-xs font-semibold text-[#fffdf9] backdrop-blur-xs dark:border-[#3d291e] dark:bg-[#d4a373]/90 dark:text-[#1a100a]">
-              Bitib
+              {t.products.outOfStock}
             </span>
           )}
         </div>

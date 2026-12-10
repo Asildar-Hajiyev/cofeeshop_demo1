@@ -1,5 +1,6 @@
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
+import { getLocalizedProduct, useTranslation } from "../../i18n/useTranslation";
 import {
   openProductDetails,
   selectProducts,
@@ -8,10 +9,16 @@ import Reveal from "../common/Reveal";
 
 function HomeBaristaPick() {
   const dispatch = useDispatch();
+  const { lang, t } = useTranslation();
   const products = useSelector(selectProducts);
 
-  const featuredCoffee = products.find((item) => item.id === 2);
-  const featuredDessert = products.find((item) => item.id === 9);
+  const rawCoffee = products.find((item) => item.id === 2);
+  const rawDessert = products.find((item) => item.id === 9);
+
+  const featuredCoffee = rawCoffee ? getLocalizedProduct(rawCoffee, lang) : null;
+  const featuredDessert = rawDessert
+    ? getLocalizedProduct(rawDessert, lang)
+    : null;
 
   return (
     <section className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
@@ -19,7 +26,7 @@ function HomeBaristaPick() {
         <Reveal variant="left" className="h-64 w-full sm:h-80 lg:h-auto">
           <img
             src="/images/croissant.jpg"
-            alt="Barista Tövsiyəsi — Cappuccino və Şokoladlı Kruassan"
+            alt={t.baristaPick.title}
             loading="lazy"
             className="h-full w-full object-cover"
           />
@@ -31,16 +38,15 @@ function HomeBaristaPick() {
         >
           <div>
             <span className="inline-block rounded-sm border border-[#d6c6b2] bg-[#f4ede4] px-3 py-1 text-xs font-semibold text-[#9a582d] dark:border-[#3d291e] dark:bg-[#261a13] dark:text-[#d4a373]">
-              Barista tövsiyəsi
+              {t.baristaPick.badge}
             </span>
 
             <h2 className="mt-4 text-2xl font-bold tracking-tight text-[#2c1810] sm:text-3xl dark:text-[#f5ebe0]">
-              Günün Cütlüyü: Cappuccino &amp; Şokoladlı Kruassan
+              {t.baristaPick.title}
             </h2>
 
             <p className="mt-3 text-sm leading-relaxed text-[#5c4030] sm:text-base dark:text-[#c7b3a1]">
-              Səhər və günorta fasilələri üçün ən sevilən uyğunluq: məxməri
-              köpüklü isti Cappuccino və kərə yağlı şokoladlı kruassan.
+              {t.baristaPick.text}
             </p>
           </div>
 
@@ -48,7 +54,7 @@ function HomeBaristaPick() {
             {featuredCoffee && (
               <button
                 type="button"
-                onClick={() => dispatch(openProductDetails(featuredCoffee))}
+                onClick={() => dispatch(openProductDetails(rawCoffee))}
                 className="cursor-pointer rounded-md bg-[#2c1810] px-5 py-2.5 text-sm font-semibold text-[#fffdf9] transition hover:bg-[#46291d] dark:bg-[#d4a373] dark:text-[#1a100a] dark:hover:bg-[#e3b78b]"
               >
                 {featuredCoffee.name}
@@ -57,7 +63,7 @@ function HomeBaristaPick() {
             {featuredDessert && (
               <button
                 type="button"
-                onClick={() => dispatch(openProductDetails(featuredDessert))}
+                onClick={() => dispatch(openProductDetails(rawDessert))}
                 className="cursor-pointer rounded-md border border-[#d6c6b2] bg-[#f4ede4] px-5 py-2.5 text-sm font-semibold text-[#2c1810] transition hover:border-[#9a582d] dark:border-[#3d291e] dark:bg-[#261a13] dark:text-[#f5ebe0] dark:hover:border-[#d4a373]"
               >
                 {featuredDessert.name}
@@ -67,7 +73,7 @@ function HomeBaristaPick() {
               to="/menu"
               className="rounded-md border border-[#d6c6b2] px-5 py-2.5 text-sm font-semibold text-[#2c1810] transition hover:border-[#9a582d] dark:border-[#3d291e] dark:text-[#f5ebe0] dark:hover:border-[#d4a373]"
             >
-              Tam menyu →
+              {t.baristaPick.fullMenuBtn}
             </Link>
           </div>
         </Reveal>

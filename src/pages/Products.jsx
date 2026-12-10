@@ -4,6 +4,7 @@ import { useSearchParams } from "react-router-dom";
 import CategoryFilter from "../components/CategoryFilter/CategoryFilter";
 import PopularCarousel from "../components/PopularCarousel/PopularCarousel";
 import ProductList from "../components/Products/ProductList";
+import { getLocalizedProduct, useTranslation } from "../i18n/useTranslation";
 import {
   fetchMenuData,
   openProductDetails,
@@ -17,6 +18,7 @@ import {
 
 function Products() {
   const dispatch = useDispatch();
+  const { lang } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const categories = useSelector(selectCategories);
@@ -49,11 +51,13 @@ function Products() {
       const matchesCategory =
         selectedCategory === "all" || item.categoryId === selectedCategory;
 
+      const localized = getLocalizedProduct(item, lang);
       const matchesSearch =
         !query ||
-        item.name.toLowerCase().includes(query) ||
-        item.category.toLowerCase().includes(query) ||
-        item.description.toLowerCase().includes(query);
+        localized.name.toLowerCase().includes(query) ||
+        localized.category.toLowerCase().includes(query) ||
+        localized.description.toLowerCase().includes(query) ||
+        item.name.toLowerCase().includes(query);
 
       return matchesCategory && matchesSearch;
     });
@@ -66,7 +70,7 @@ function Products() {
     }
 
     return result;
-  }, [products, selectedCategory, searchQuery, sortBy]);
+  }, [products, selectedCategory, searchQuery, sortBy, lang]);
 
   const handleResetFilters = () => {
     setSearchParams({});

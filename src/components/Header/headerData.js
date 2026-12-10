@@ -1,9 +1,9 @@
 export const NAV_LINKS = [
-  { label: "Ana səhifə", path: "/" },
-  { label: "Menyu", path: "/menu" },
-  { label: "Xəbərlər", path: "/news" },
-  { label: "Haqqımızda", path: "/about" },
-  { label: "Əlaqə", path: "/contact" },
+  { key: "home", path: "/" },
+  { key: "menu", path: "/menu" },
+  { key: "news", path: "/news" },
+  { key: "about", path: "/about" },
+  { key: "contact", path: "/contact" },
 ];
 
 export const LANGUAGES = [

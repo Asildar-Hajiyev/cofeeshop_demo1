@@ -1,13 +1,15 @@
-import { OPENING_HOURS } from "./footerData";
+import { useTranslation } from "../../i18n/useTranslation";
 
 function FooterHours() {
+  const { t } = useTranslation();
+
   return (
     <div>
       <h3 className="text-sm font-bold tracking-wide text-[#2c1810] uppercase dark:text-[#f5ebe0]">
-        İş saatları
+        {t.footer.hoursTitle}
       </h3>
       <ul className="mt-4 flex flex-col gap-2.5 text-sm">
-        {OPENING_HOURS.map((item) => (
+        {t.footer.hours.map((item) => (
           <li
             key={item.day}
             className="flex flex-col gap-0.5 text-[#5c4030] dark:text-[#c7b3a1]"

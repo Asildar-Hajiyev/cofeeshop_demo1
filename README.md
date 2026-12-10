@@ -1,16 +1,79 @@
-# React + Vite
+# Coffee House — Kofe Şop Veb Tətbiqi
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Müasir, mobil-yönümlü (**mobile-first**) və responsive **Coffee House** veb layihəsi. React, Vite, Tailwind CSS v4, Redux Toolkit və React Router üzərində qurulub.
 
-Currently, two official plugins are available:
+## Xüsusiyyətlər
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Light / Dark Rejim:** "Oat Milk & Warm Latte" (Light) və "Dark Espresso" (Dark) rəng palitrası, seçim `localStorage` üzərindən yadda saxlanılır.
+- **Şüşə Effektli (Glassmorphism) Header & Mobil Menyu:** Scroll zamanı buğulu şüşə effekti, **AZE / ENG / РУС** bayraqlı dil seçimi və tam ekran hündürlüklü mobil menyu.
+- **Ana Səhifə:** Ken Burns animasiyalı Hero bloku, üstünlüklər zolağı, Haqqımızda bölməsi, Populyar Məhsullar karuseli, kateqoriyalara bölünmüş məhsullar, Barista tövsiyəsi və son xəbərlər (`IntersectionObserver` scroll animasiyaları ilə).
+- **Menyu (`/menu`):**
+  - **Swiper Karusel:** Mobildə 1, planşetdə 2, desktopda 4 kart, sonsuz dövr (`loop`), autoplay və alt indikator animasiyası.
+  - **Filtrasiya və Axtarış:** JSON-dan gələn kateqoriyalar (`Hamısı`, `Espresso`, `Südlü qəhvələr`, `Soyuq qəhvələr`, `Xüsusi`, `Çay & Matcha`, `Şirniyyatlar`), ada/təsvirə görə axtarış və qiymətə görə sıralama.
+  - **Məhsul Detalları Modalı:** Kart üzərinə kliklədikdə açılan şəkilli detal pəncərəsi (ölçü, mövcudluq və qiymət).
+- **Əlavə Səhifələr:** Kateqoriya filtrli **Xəbərlər** (`/news`), **Haqqımızda** (`/about`) və əlaqə formlu **Əlaqə** (`/contact`).
+- **Mərkəzi State İdarəsi:** Menyu məlumatları Axios ilə bir dəfə çəkilir və Redux Toolkit (`menuSlice`) üzərindən bütün səhifələrdə paylaşılır.
 
-## React Compiler
+## Texnologiyalar
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React 19** & **Vite 8**
+- **Tailwind CSS v4** (`@tailwindcss/vite`)
+- **Redux Toolkit** (`@reduxjs/toolkit`, `react-redux`)
+- **React Router DOM v7**
+- **Axios**
+- **Swiper**
 
-## Expanding the ESLint configuration
+## Qovluq Strukturu
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```text
+├── public/
+│   ├── data/coffees.json       # Kateqoriya və məhsul datası
+│   └── images/                 # Məhsul şəkilləri
+├── src/
+│   ├── assets/                 # Logo və statik resurslar
+│   ├── components/
+│   │   ├── CategoryFilter/     # Axtarış, kateqoriya və sıralama
+│   │   ├── Footer/             # Footer komponentləri
+│   │   ├── Header/             # Header, dil seçimi, tema, mobil menyu
+│   │   ├── Home/               # Ana səhifə bölmələri
+│   │   ├── PopularCarousel/    # Populyar məhsullar Swiper karuseli
+│   │   ├── Products/           # Məhsul kartları, siyahı və detal modalı
+│   │   └── common/             # Ortaq UI köməkçiləri (Reveal)
+│   ├── data/                   # Xəbərlər datası
+│   ├── pages/                  # Home, Products (/menu), News, About, Contact
+│   ├── redux/                  # Redux store və menuSlice
+│   ├── routes/                 # React Router konfiqurasiyası
+│   └── services/               # Axios API servisi
+├── .env.example                # Mühit dəyişənləri şablonu
+└── package.json
+```
+
+## Quraşdırma və İşə Salma
+
+1. Asılılıqları quraşdırın:
+
+```bash
+npm install
+```
+
+2. `.env.example` faylını `.env` kimi kopyalayın (lazım gəldikdə dəyərləri yeniləyin):
+
+```env
+VITE_APP_NAME=Coffee House
+VITE_API_BASE_URL=/
+VITE_MENU_ENDPOINT=data/coffees.json
+```
+
+3. İnkişaf serverini başladın:
+
+```bash
+npm run dev
+```
+
+4. Digər əmrlər:
+
+```bash
+npm run build    # Production build (dist/)
+npm run preview  # Build olunmuş versiyanı lokal yoxlama
+npm run lint     # ESLint yoxlaması
+```

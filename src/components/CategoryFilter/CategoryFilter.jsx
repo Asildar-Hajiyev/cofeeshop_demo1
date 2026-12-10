@@ -1,3 +1,4 @@
+import { getLocalizedCategory, useTranslation } from "../../i18n/useTranslation";
 import SortDropdown from "./SortDropdown";
 
 function CategoryFilter({
@@ -10,6 +11,8 @@ function CategoryFilter({
   onSortChange,
   totalCount,
 }) {
+  const { lang, t } = useTranslation();
+
   return (
     <section
       id="menu"
@@ -20,10 +23,10 @@ function CategoryFilter({
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <h2 className="text-xl font-bold tracking-tight text-[#2c1810] sm:text-2xl dark:text-[#f5ebe0]">
-              Menyu
+              {t.menuFilter.title}
             </h2>
             <p className="mt-1 text-xs text-[#6f4e37] sm:text-sm dark:text-[#c7b3a1]">
-              Kateqoriyaya görə seçin və ya ada görə axtarın ({totalCount} məhsul)
+              {t.menuFilter.subtitlePrefix} ({totalCount} {t.menuFilter.productWord})
             </p>
           </div>
 
@@ -48,8 +51,8 @@ function CategoryFilter({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
-                placeholder="Məhsul axtar..."
-                aria-label="Məhsul axtar"
+                placeholder={t.menuFilter.searchPlaceholder}
+                aria-label={t.menuFilter.searchAria}
                 className="h-10.5 w-full rounded-md border border-[#d6c6b2] bg-[#fffdf9] pr-10 pl-10.5 text-sm text-[#2c1810] placeholder-[#9c7e65] transition focus:border-[#9a582d] focus:outline-none dark:border-[#3d291e] dark:bg-[#261a13] dark:text-[#f5ebe0] dark:placeholder-[#8d7460] dark:focus:border-[#d4a373]"
               />
 
@@ -57,7 +60,7 @@ function CategoryFilter({
                 <button
                   type="button"
                   onClick={() => onSearchChange("")}
-                  aria-label="Axtarışı təmizlə"
+                  aria-label={t.menuFilter.clearSearch}
                   className="absolute top-1/2 right-3.5 -translate-y-1/2 cursor-pointer rounded-sm p-0.5 text-[#9a582d] transition hover:text-[#2c1810] dark:text-[#c89d74] dark:hover:text-[#f5ebe0]"
                 >
                   <svg
@@ -85,7 +88,7 @@ function CategoryFilter({
         {/* Category Pills */}
         <div
           role="tablist"
-          aria-label="Menyu kateqoriyaları"
+          aria-label={t.menuFilter.categoriesAria}
           className="flex flex-wrap items-center gap-2"
         >
           {categories.map((category) => {
@@ -103,7 +106,7 @@ function CategoryFilter({
                     : "border border-[#d6c6b2] bg-[#fffdf9] text-[#2c1810] hover:border-[#9a582d] dark:border-[#3d291e] dark:bg-[#261a13] dark:text-[#f5ebe0] dark:hover:border-[#d4a373]"
                 }`}
               >
-                {category.name}
+                {getLocalizedCategory(category, lang)}
               </button>
             );
           })}

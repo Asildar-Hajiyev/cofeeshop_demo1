@@ -1,7 +1,10 @@
 import { useEffect } from "react";
 import { NavLink } from "react-router-dom";
+import { useTranslation } from "../../i18n/useTranslation";
 
 function MobileNavDrawer({ isOpen, links, onClose }) {
+  const { t } = useTranslation();
+
   useEffect(() => {
     if (!isOpen) return undefined;
 
@@ -21,7 +24,7 @@ function MobileNavDrawer({ isOpen, links, onClose }) {
 
   return (
     <nav
-      aria-label="Mobil menyu"
+      aria-label={t.header.mobileNavAria}
       aria-hidden={!isOpen}
       inert={!isOpen}
       onClick={handleBackdropClick}
@@ -46,7 +49,7 @@ function MobileNavDrawer({ isOpen, links, onClose }) {
                 }`
               }
             >
-              {item.label}
+              {t.nav[item.key]}
             </NavLink>
           </li>
         ))}

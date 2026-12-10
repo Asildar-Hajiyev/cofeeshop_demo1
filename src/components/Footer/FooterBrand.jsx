@@ -1,7 +1,10 @@
 import { Link } from "react-router-dom";
 import logo from "../../assets/logojpg.jpg";
+import { useTranslation } from "../../i18n/useTranslation";
 
 function FooterBrand() {
+  const { t } = useTranslation();
+
   return (
     <div className="flex flex-col gap-4">
       <Link to="/" className="flex w-fit items-center gap-3">
@@ -18,7 +21,7 @@ function FooterBrand() {
       </Link>
 
       <p className="max-w-xs text-sm leading-relaxed text-[#5c4030] dark:text-[#c7b3a1]">
-        Hər gün təzə qovrulmuş dənələrdən hazırlanan qəhvə və isti atmosfer.
+        {t.footer.description}
       </p>
 
       <div className="flex items-center gap-2.5 pt-1">

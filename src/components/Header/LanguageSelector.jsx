@@ -1,22 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import { useTranslation } from "../../i18n/useTranslation";
 import FlagIcon from "./FlagIcon";
 import { LANGUAGES } from "./headerData";
 
 function LanguageSelector({ isOpen, onToggle, onClose }) {
-  const [selectedLang, setSelectedLang] = useState(() => {
-    const saved = localStorage.getItem("lang");
-    return LANGUAGES.some((item) => item.code === saved) ? saved : "AZE";
-  });
-
+  const { lang: selectedLang, setLang, t } = useTranslation();
   const menuRef = useRef(null);
-
-  useEffect(() => {
-    const current = LANGUAGES.find((item) => item.code === selectedLang);
-    if (current) {
-      document.documentElement.lang = current.htmlLang;
-    }
-    localStorage.setItem("lang", selectedLang);
-  }, [selectedLang]);
 
   useEffect(() => {
     const handleOutsideClick = (event) => {
@@ -30,7 +19,7 @@ function LanguageSelector({ isOpen, onToggle, onClose }) {
   }, [onClose]);
 
   const handleSelect = (code) => {
-    setSelectedLang(code);
+    setLang(code);
     onClose();
   };
 
@@ -38,7 +27,7 @@ function LanguageSelector({ isOpen, onToggle, onClose }) {
     <div className="relative" ref={menuRef}>
       <button
         type="button"
-        aria-label="Dil seçimi"
+        aria-label={t.header.langAria}
         aria-expanded={isOpen}
         aria-haspopup="listbox"
         onClick={onToggle}
@@ -65,7 +54,7 @@ function LanguageSelector({ isOpen, onToggle, onClose }) {
       {isOpen && (
         <ul
           role="listbox"
-          aria-label="Dillər"
+          aria-label={t.header.langListAria}
           className="absolute right-0 mt-2 w-44 overflow-hidden rounded-md border border-[#d6c6b2] bg-[#fffdf9] p-1.5 shadow-lg dark:border-[#3d291e] dark:bg-[#231711]"
         >
           {LANGUAGES.map((lang) => {

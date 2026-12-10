@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { NEWS_ITEMS, NEWS_TAGS } from "../data/newsData";
+import { useTranslation } from "../i18n/useTranslation";
 
 function News() {
-  const [selectedTag, setSelectedTag] = useState("Hamısı");
+  const { lang, t } = useTranslation();
+  const [selectedTagId, setSelectedTagId] = useState("all");
   const [activeArticle, setActiveArticle] = useState(null);
 
   useEffect(() => {
@@ -21,9 +23,13 @@ function News() {
   }, [activeArticle]);
 
   const filteredNews =
-    selectedTag === "Hamısı"
+    selectedTagId === "all"
       ? NEWS_ITEMS
-      : NEWS_ITEMS.filter((item) => item.tag === selectedTag);
+      : NEWS_ITEMS.filter((item) => item.tagId === selectedTagId);
+
+  const activeLocalized = activeArticle
+    ? (activeArticle.translations[lang] ?? activeArticle.translations.AZE)
+    : null;
 
   return (
     <section className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
@@ -31,28 +37,28 @@ function News() {
       <div className="mb-7 flex flex-col gap-4 rounded-md border border-[#d6c6b2] bg-[#eae0d2] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-6 dark:border-[#332219] dark:bg-[#1b120d]">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-[#2c1810] sm:text-3xl dark:text-[#f5ebe0]">
-            Xəbərlər
+            {t.news.title}
           </h1>
           <p className="mt-1 text-xs text-[#6f4e37] sm:text-sm dark:text-[#c7b3a1]">
-            Yeniliklər, tədbirlər və mövsümi elanlar
+            {t.news.subtitle}
           </p>
         </div>
 
         <div className="flex flex-wrap gap-2">
           {NEWS_TAGS.map((tag) => {
-            const isSelected = selectedTag === tag;
+            const isSelected = selectedTagId === tag.id;
             return (
               <button
-                key={tag}
+                key={tag.id}
                 type="button"
-                onClick={() => setSelectedTag(tag)}
+                onClick={() => setSelectedTagId(tag.id)}
                 className={`cursor-pointer rounded-md px-3.5 py-1.5 text-xs font-semibold transition sm:text-sm ${
                   isSelected
                     ? "border-2 border-[#2c1810] bg-[#2c1810] text-[#fffdf9] dark:border-[#d4a373] dark:bg-[#d4a373] dark:text-[#1a100a]"
                     : "border border-[#d6c6b2] bg-[#fffdf9] text-[#2c1810] hover:border-[#9a582d] dark:border-[#3d291e] dark:bg-[#261a13] dark:text-[#f5ebe0] dark:hover:border-[#d4a373]"
                 }`}
               >
-                {tag}
+                {tag.labels[lang] ?? tag.labels.AZE}
               </button>
             );
           })}
@@ -61,43 +67,46 @@ function News() {
 
       {/* News Grid */}
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {filteredNews.map((item) => (
-          <article
-            key={item.id}
-            onClick={() => setActiveArticle(item)}
-            className="group flex cursor-pointer flex-col overflow-hidden rounded-md border border-[#dfd1c0] bg-[#fffdf9] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#9a582d]/60 hover:shadow-md dark:border-[#332219] dark:bg-[#1b120d] dark:hover:border-[#5a3d2d]"
-          >
-            <div className="relative aspect-4/3 w-full overflow-hidden bg-[#eae0d2] dark:bg-[#261a13]">
-              <img
-                src={item.image}
-                alt={item.title}
-                loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-              />
-              <span className="absolute top-3 left-3 rounded-sm border border-[#dfd1c0]/90 bg-[#fffdf9]/90 px-2.5 py-1 text-xs font-semibold text-[#9a582d] backdrop-blur-xs dark:border-[#3d291e] dark:bg-[#1b120d]/90 dark:text-[#d4a373]">
-                {item.tag}
-              </span>
-            </div>
-
-            <div className="flex flex-1 flex-col justify-between p-5">
-              <div>
-                <span className="text-xs font-medium text-[#8b6b54] dark:text-[#a8907d]">
-                  {item.date}
+        {filteredNews.map((item) => {
+          const localized = item.translations[lang] ?? item.translations.AZE;
+          return (
+            <article
+              key={item.id}
+              onClick={() => setActiveArticle(item)}
+              className="group flex cursor-pointer flex-col overflow-hidden rounded-md border border-[#dfd1c0] bg-[#fffdf9] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#9a582d]/60 hover:shadow-md dark:border-[#332219] dark:bg-[#1b120d] dark:hover:border-[#5a3d2d]"
+            >
+              <div className="relative aspect-4/3 w-full overflow-hidden bg-[#eae0d2] dark:bg-[#261a13]">
+                <img
+                  src={item.image}
+                  alt={localized.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+                <span className="absolute top-3 left-3 rounded-sm border border-[#dfd1c0]/90 bg-[#fffdf9]/90 px-2.5 py-1 text-xs font-semibold text-[#9a582d] backdrop-blur-xs dark:border-[#3d291e] dark:bg-[#1b120d]/90 dark:text-[#d4a373]">
+                  {localized.tag}
                 </span>
-                <h2 className="mt-2 text-lg font-bold tracking-tight text-[#2c1810] dark:text-[#f5ebe0]">
-                  {item.title}
-                </h2>
-                <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#5c4030] dark:text-[#c7b3a1]">
-                  {item.summary}
-                </p>
               </div>
-            </div>
-          </article>
-        ))}
+
+              <div className="flex flex-1 flex-col justify-between p-5">
+                <div>
+                  <span className="text-xs font-medium text-[#8b6b54] dark:text-[#a8907d]">
+                    {localized.date}
+                  </span>
+                  <h2 className="mt-2 text-lg font-bold tracking-tight text-[#2c1810] dark:text-[#f5ebe0]">
+                    {localized.title}
+                  </h2>
+                  <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#5c4030] dark:text-[#c7b3a1]">
+                    {localized.summary}
+                  </p>
+                </div>
+              </div>
+            </article>
+          );
+        })}
       </div>
 
       {/* News Detail Modal */}
-      {activeArticle && (
+      {activeArticle && activeLocalized && (
         <div
           role="dialog"
           aria-modal="true"
@@ -110,7 +119,7 @@ function News() {
             <button
               type="button"
               onClick={() => setActiveArticle(null)}
-              aria-label="Bağla"
+              aria-label={t.products.closeBtn}
               className="absolute top-3 right-3 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-[#d6c6b2] bg-[#fffdf9]/95 text-[#2c1810] transition hover:bg-[#eae0d2] dark:border-[#3d291e] dark:bg-[#1b120d]/95 dark:text-[#f5ebe0] dark:hover:bg-[#322219]"
             >
               <svg
@@ -131,7 +140,7 @@ function News() {
             <div className="h-48 w-full bg-[#eae0d2] sm:h-64 dark:bg-[#261a13]">
               <img
                 src={activeArticle.image}
-                alt={activeArticle.title}
+                alt={activeLocalized.title}
                 className="h-full w-full object-cover"
               />
             </div>
@@ -139,19 +148,19 @@ function News() {
             <div className="p-5 sm:p-7">
               <div className="flex items-center gap-3">
                 <span className="rounded-sm border border-[#d6c6b2] bg-[#f4ede4] px-2.5 py-0.5 text-xs font-semibold text-[#9a582d] dark:border-[#3d291e] dark:bg-[#261a13] dark:text-[#d4a373]">
-                  {activeArticle.tag}
+                  {activeLocalized.tag}
                 </span>
                 <span className="text-xs text-[#8b6b54] dark:text-[#a8907d]">
-                  {activeArticle.date}
+                  {activeLocalized.date}
                 </span>
               </div>
 
               <h2 className="mt-3 text-xl font-bold tracking-tight text-[#2c1810] sm:text-2xl dark:text-[#f5ebe0]">
-                {activeArticle.title}
+                {activeLocalized.title}
               </h2>
 
               <p className="mt-3 text-sm leading-relaxed text-[#5c4030] sm:text-base dark:text-[#c7b3a1]">
-                {activeArticle.content}
+                {activeLocalized.content}
               </p>
 
               <div className="mt-6 flex justify-end border-t border-[#efe5d8] pt-4 dark:border-[#2e1e15]">
@@ -160,7 +169,7 @@ function News() {
                   onClick={() => setActiveArticle(null)}
                   className="cursor-pointer rounded-md bg-[#2c1810] px-6 py-2 text-sm font-semibold text-[#fffdf9] transition hover:bg-[#46291d] dark:bg-[#d4a373] dark:text-[#1a100a] dark:hover:bg-[#e3b78b]"
                 >
-                  Bağla
+                  {t.products.closeBtn}
                 </button>
               </div>
             </div>

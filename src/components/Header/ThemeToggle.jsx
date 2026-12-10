@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from "../../i18n/useTranslation";
 
 function ThemeToggle() {
+  const { t } = useTranslation();
   const [isDark, setIsDark] = useState(() => {
     return localStorage.getItem("theme") === "dark";
   });
@@ -13,7 +15,7 @@ function ThemeToggle() {
   return (
     <button
       type="button"
-      aria-label={isDark ? "İşıqlı rejimə keç" : "Qaranlıq rejimə keç"}
+      aria-label={isDark ? t.header.themeLight : t.header.themeDark}
       title={isDark ? "Light mode" : "Dark mode"}
       onClick={() => setIsDark((prev) => !prev)}
       className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-[#d6c6b2] bg-[#fffdf9] text-[#2c1810] transition hover:border-[#9a582d] hover:bg-[#f4ede4] dark:border-[#3d291e] dark:bg-[#261a13] dark:text-[#f5ebe0] dark:hover:border-[#5c3e2e] dark:hover:bg-[#322219]"

@@ -1,9 +1,11 @@
+import { useTranslation } from "../../i18n/useTranslation";
 import FooterBrand from "./FooterBrand";
 import FooterContact from "./FooterContact";
 import FooterHours from "./FooterHours";
 import FooterLinks from "./FooterLinks";
 
 function Footer() {
+  const { t } = useTranslation();
   const currentYear = new Date().getFullYear();
 
   return (
@@ -17,19 +19,21 @@ function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-[#d6c6b2] pt-6 text-xs text-[#6f4e37] sm:flex-row dark:border-[#332219] dark:text-[#a8907d]">
-          <p>© {currentYear} Coffee House. Bütün hüquqlar qorunur.</p>
+          <p>
+            © {currentYear} {t.footer.copyright}
+          </p>
           <div className="flex items-center gap-5">
             <a
               href="#privacy"
               className="transition-colors hover:text-[#2c1810] dark:hover:text-[#f5ebe0]"
             >
-              Məxfilik siyasəti
+              {t.footer.privacy}
             </a>
             <a
               href="#terms"
               className="transition-colors hover:text-[#2c1810] dark:hover:text-[#f5ebe0]"
             >
-              İstifadə şərtləri
+              {t.footer.terms}
             </a>
           </div>
         </div>

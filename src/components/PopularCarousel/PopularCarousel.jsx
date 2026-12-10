@@ -3,9 +3,11 @@ import { Autoplay, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/pagination";
+import { getLocalizedProduct, useTranslation } from "../../i18n/useTranslation";
 import ProductCard from "../Products/ProductCard";
 
 function PopularCarousel({ products, isLoading, onSelectProduct }) {
+  const { lang, t } = useTranslation();
   const swiperRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -35,17 +37,17 @@ function PopularCarousel({ products, isLoading, onSelectProduct }) {
 
   return (
     <section
-      aria-label="Populyar məhsullar"
+      aria-label={t.popular.title}
       className="mx-auto w-full max-w-7xl px-4 pt-8 pb-4 sm:px-6 lg:px-8"
     >
       {/* Header + Mobile Counter + Navigation Buttons */}
       <div className="mb-4 flex items-end justify-between gap-3">
         <div className="min-w-0">
           <h2 className="text-xl font-bold tracking-tight text-[#2c1810] sm:text-3xl dark:text-[#f5ebe0]">
-            Populyar Məhsullar
+            {t.popular.title}
           </h2>
           <p className="mt-1 text-xs text-[#6f4e37] sm:text-sm dark:text-[#c7b3a1]">
-            Qonaqlarımızın ən çox seçdiyi məhsullar
+            {t.popular.subtitle}
           </p>
         </div>
 
@@ -56,7 +58,7 @@ function PopularCarousel({ products, isLoading, onSelectProduct }) {
 
           <button
             type="button"
-            aria-label="Əvvəlki"
+            aria-label={t.popular.prev}
             onClick={() => swiperRef.current?.slidePrev()}
             className="group flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-[#d6c6b2] bg-[#fffdf9] text-[#2c1810] transition-all duration-200 hover:border-[#9a582d] hover:bg-[#eae0d2] hover:shadow-sm active:scale-90 sm:h-10 sm:w-10 dark:border-[#3d291e] dark:bg-[#261a13] dark:text-[#f5ebe0] dark:hover:border-[#d4a373] dark:hover:bg-[#322219]"
           >
@@ -76,7 +78,7 @@ function PopularCarousel({ products, isLoading, onSelectProduct }) {
 
           <button
             type="button"
-            aria-label="Növbəti"
+            aria-label={t.popular.next}
             onClick={() => swiperRef.current?.slideNext()}
             className="group flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-[#d6c6b2] bg-[#fffdf9] text-[#2c1810] transition-all duration-200 hover:border-[#9a582d] hover:bg-[#eae0d2] hover:shadow-sm active:scale-90 sm:h-10 sm:w-10 dark:border-[#3d291e] dark:bg-[#261a13] dark:text-[#f5ebe0] dark:hover:border-[#d4a373] dark:hover:bg-[#322219]"
           >
@@ -128,7 +130,10 @@ function PopularCarousel({ products, isLoading, onSelectProduct }) {
       >
         {products.map((product) => (
           <SwiperSlide key={product.id} className="h-auto">
-            <ProductCard product={product} onSelect={onSelectProduct} />
+            <ProductCard
+              product={getLocalizedProduct(product, lang)}
+              onSelect={onSelectProduct}
+            />
           </SwiperSlide>
         ))}
       </Swiper>

@@ -1,12 +1,68 @@
 {
   "categories": [
-    { "id": "all", "name": "Hamısı" },
-    { "id": "espresso", "name": "Espresso" },
-    { "id": "milk", "name": "Südlü qəhvələr" },
-    { "id": "iced", "name": "Soyuq qəhvələr" },
-    { "id": "special", "name": "Xüsusi" },
-    { "id": "tea", "name": "Çay & Matcha" },
-    { "id": "desserts", "name": "Şirniyyatlar" }
+    {
+      "id": "all",
+      "name": "Hamısı",
+      "translations": {
+        "AZE": { "name": "Hamısı" },
+        "ENG": { "name": "All" },
+        "РУС": { "name": "Все" }
+      }
+    },
+    {
+      "id": "espresso",
+      "name": "Espresso",
+      "translations": {
+        "AZE": { "name": "Espresso" },
+        "ENG": { "name": "Espresso" },
+        "РУС": { "name": "Эспрессо" }
+      }
+    },
+    {
+      "id": "milk",
+      "name": "Südlü qəhvələr",
+      "translations": {
+        "AZE": { "name": "Südlü qəhvələr" },
+        "ENG": { "name": "Milk Coffees" },
+        "РУС": { "name": "Молочный кофе" }
+      }
+    },
+    {
+      "id": "iced",
+      "name": "Soyuq qəhvələr",
+      "translations": {
+        "AZE": { "name": "Soyuq qəhvələr" },
+        "ENG": { "name": "Iced Coffees" },
+        "РУС": { "name": "Холодный кофе" }
+      }
+    },
+    {
+      "id": "special",
+      "name": "Xüsusi",
+      "translations": {
+        "AZE": { "name": "Xüsusi" },
+        "ENG": { "name": "Specialty" },
+        "РУС": { "name": "Авторские" }
+      }
+    },
+    {
+      "id": "tea",
+      "name": "Çay & Matcha",
+      "translations": {
+        "AZE": { "name": "Çay & Matcha" },
+        "ENG": { "name": "Tea & Matcha" },
+        "РУС": { "name": "Чай и Матча" }
+      }
+    },
+    {
+      "id": "desserts",
+      "name": "Şirniyyatlar",
+      "translations": {
+        "AZE": { "name": "Şirniyyatlar" },
+        "ENG": { "name": "Desserts" },
+        "РУС": { "name": "Десерты" }
+      }
+    }
   ],
   "products": [
     {
@@ -19,7 +75,27 @@
       "image": "/images/espresso.jpg",
       "isPopular": true,
       "inStock": true,
-      "description": "Təzə qovrulmuş 100% Arabica dənələrindən klassik güclü dad."
+      "description": "Təzə qovrulmuş 100% Arabica dənələrindən klassik güclü dad.",
+      "translations": {
+        "AZE": {
+          "name": "Classic Espresso",
+          "category": "Espresso",
+          "size": "30 ml",
+          "description": "Təzə qovrulmuş 100% Arabica dənələrindən klassik güclü dad."
+        },
+        "ENG": {
+          "name": "Classic Espresso",
+          "category": "Espresso",
+          "size": "30 ml",
+          "description": "Rich, bold classic espresso pulled from freshly roasted 100% Arabica beans."
+        },
+        "РУС": {
+          "name": "Классический Эспрессо",
+          "category": "Эспрессо",
+          "size": "30 мл",
+          "description": "Насыщенный классический эспрессо из свежеобжаренных зёрен 100% Арабики."
+        }
+      }
     },
     {
       "id": 2,
@@ -31,7 +107,27 @@
       "image": "/images/cappuccino.jpg",
       "isPopular": true,
       "inStock": true,
-      "description": "Espresso, isti süd və qalın məxməri süd köpüyünün harmoniyası."
+      "description": "Espresso, isti süd və qalın məxməri süd köpüyünün harmoniyası.",
+      "translations": {
+        "AZE": {
+          "name": "Cappuccino",
+          "category": "Südlü qəhvələr",
+          "size": "220 ml",
+          "description": "Espresso, isti süd və qalın məxməri süd köpüyünün harmoniyası."
+        },
+        "ENG": {
+          "name": "Cappuccino",
+          "category": "Milk Coffees",
+          "size": "220 ml",
+          "description": "A balanced blend of espresso, steamed milk, and velvety foam."
+        },
+        "РУС": {
+          "name": "Капучино",
+          "category": "Молочный кофе",
+          "size": "220 мл",
+          "description": "Гармония эспрессо, тёплого молока и нежной бархатной пенки."
+        }
+      }
     },
     {
       "id": 3,
@@ -43,7 +139,27 @@
       "image": "/images/latte.jpg",
       "isPopular": true,
       "inStock": true,
-      "description": "Yumşaq süd dadı ilə tamamlanan balanslı gündəlik seçim."
+      "description": "Yumşaq süd dadı ilə tamamlanan balanslı gündəlik seçim.",
+      "translations": {
+        "AZE": {
+          "name": "Caffè Latte",
+          "category": "Südlü qəhvələr",
+          "size": "300 ml",
+          "description": "Yumşaq süd dadı ilə tamamlanan balanslı gündəlik seçim."
+        },
+        "ENG": {
+          "name": "Caffè Latte",
+          "category": "Milk Coffees",
+          "size": "300 ml",
+          "description": "Smooth espresso topped with creamy steamed milk for an everyday favorite."
+        },
+        "РУС": {
+          "name": "Кофе Латте",
+          "category": "Молочный кофе",
+          "size": "300 мл",
+          "description": "Мягкий сливочный вкус молока в сочетании с нежным эспрессо."
+        }
+      }
     },
     {
       "id": 4,
@@ -55,7 +171,27 @@
       "image": "/images/iced-latte.jpg",
       "isPopular": true,
       "inStock": true,
-      "description": "Buz kubları və soyuq süd ilə sərinləşdirici espresso dadı."
+      "description": "Buz kubları və soyuq süd ilə sərinləşdirici espresso dadı.",
+      "translations": {
+        "AZE": {
+          "name": "Iced Latte",
+          "category": "Soyuq qəhvələr",
+          "size": "350 ml",
+          "description": "Buz kubları və soyuq süd ilə sərinləşdirici espresso dadı."
+        },
+        "ENG": {
+          "name": "Iced Latte",
+          "category": "Iced Coffees",
+          "size": "350 ml",
+          "description": "Refreshing espresso poured over chilled milk and crystal ice cubes."
+        },
+        "РУС": {
+          "name": "Айс Латте",
+          "category": "Холодный кофе",
+          "size": "350 мл",
+          "description": "Освежающий эспрессо со льдом и холодным молоком."
+        }
+      }
     },
     {
       "id": 5,
@@ -67,7 +203,27 @@
       "image": "/images/caramel-macchiato.jpg",
       "isPopular": true,
       "inStock": true,
-      "description": "Vanilli süd köpüyü üzərində espresso və karamel sousu."
+      "description": "Vanilli süd köpüyü üzərində espresso və karamel sousu.",
+      "translations": {
+        "AZE": {
+          "name": "Caramel Macchiato",
+          "category": "Xüsusi",
+          "size": "300 ml",
+          "description": "Vanilli süd köpüyü üzərində espresso və karamel sousu."
+        },
+        "ENG": {
+          "name": "Caramel Macchiato",
+          "category": "Specialty",
+          "size": "300 ml",
+          "description": "Layered vanilla milk foam, espresso, and rich caramel drizzle."
+        },
+        "РУС": {
+          "name": "Карамельный Макиато",
+          "category": "Авторские",
+          "size": "300 мл",
+          "description": "Ванильная молочная пенка, эспрессо и нежный карамельный соус."
+        }
+      }
     },
     {
       "id": 6,
@@ -79,7 +235,27 @@
       "image": "/images/matcha-latte.jpg",
       "isPopular": true,
       "inStock": true,
-      "description": "Yapon yaşıl matcha tozu və kremli südlə hazırlanan enerji içkisi."
+      "description": "Yapon yaşıl matcha tozu və kremli südlə hazırlanan enerji içkisi.",
+      "translations": {
+        "AZE": {
+          "name": "Matcha Latte",
+          "category": "Çay & Matcha",
+          "size": "260 ml",
+          "description": "Yapon yaşıl matcha tozu və kremli südlə hazırlanan enerji içkisi."
+        },
+        "ENG": {
+          "name": "Matcha Latte",
+          "category": "Tea & Matcha",
+          "size": "260 ml",
+          "description": "Ceremonial Japanese green matcha whisked with creamy steamed milk."
+        },
+        "РУС": {
+          "name": "Матча Латте",
+          "category": "Чай и Матча",
+          "size": "260 мл",
+          "description": "Японский зелёный чай матча с нежным взбитым молоком."
+        }
+      }
     },
     {
       "id": 7,
@@ -91,7 +267,27 @@
       "image": "/images/berry-tea.jpg",
       "isPopular": false,
       "inStock": true,
-      "description": "Təzə moruq, nanə və ətirli çay yarpaqlarından isti meyvəli dəmləmə."
+      "description": "Təzə moruq, nanə və ətirli çay yarpaqlarından isti meyvəli dəmləmə.",
+      "translations": {
+        "AZE": {
+          "name": "Giləmeyvəli Çay",
+          "category": "Çay & Matcha",
+          "size": "350 ml",
+          "description": "Təzə moruq, nanə və ətirli çay yarpaqlarından isti meyvəli dəmləmə."
+        },
+        "ENG": {
+          "name": "Berry Fruit Tea",
+          "category": "Tea & Matcha",
+          "size": "350 ml",
+          "description": "Aromatic hot infusion brewed with fresh raspberries, mint, and tea leaves."
+        },
+        "РУС": {
+          "name": "Ягодный чай",
+          "category": "Чай и Матча",
+          "size": "350 мл",
+          "description": "Ароматный горячий чай со свежей малиной, мятой и лесными ягодами."
+        }
+      }
     },
     {
       "id": 8,
@@ -103,7 +299,27 @@
       "image": "/images/cheesecake.jpg",
       "isPopular": true,
       "inStock": true,
-      "description": "Krem pendirli, üzəri yüngül karamelizə olunmuş yumşaq desert."
+      "description": "Krem pendirli, üzəri yüngül karamelizə olunmuş yumşaq desert.",
+      "translations": {
+        "AZE": {
+          "name": "San Sebastian Cheesecake",
+          "category": "Şirniyyatlar",
+          "size": "180 q",
+          "description": "Krem pendirli, üzəri yüngül karamelizə olunmuş yumşaq desert."
+        },
+        "ENG": {
+          "name": "San Sebastian Cheesecake",
+          "category": "Desserts",
+          "size": "180 g",
+          "description": "Creamy Basque burnt cheesecake with a lightly caramelized golden top."
+        },
+        "РУС": {
+          "name": "Чизкейк Сан-Себастьян",
+          "category": "Десерты",
+          "size": "180 г",
+          "description": "Нежный сливочный чизкейк с лёгкой карамелизованной корочкой."
+        }
+      }
     },
     {
       "id": 9,
@@ -115,7 +331,27 @@
       "image": "/images/croissant.jpg",
       "isPopular": false,
       "inStock": true,
-      "description": "Xırtıldayan kərə yağlı xəmir içində əridilmiş tünd şokolad."
+      "description": "Xırtıldayan kərə yağlı xəmir içində əridilmiş tünd şokolad.",
+      "translations": {
+        "AZE": {
+          "name": "Şokoladlı Kruassan",
+          "category": "Şirniyyatlar",
+          "size": "110 q",
+          "description": "Xırtıldayan kərə yağlı xəmir içində əridilmiş tünd şokolad."
+        },
+        "ENG": {
+          "name": "Chocolate Croissant",
+          "category": "Desserts",
+          "size": "110 g",
+          "description": "Flaky golden butter pastry filled with rich melted dark chocolate."
+        },
+        "РУС": {
+          "name": "Шоколадный круассан",
+          "category": "Десерты",
+          "size": "110 г",
+          "description": "Хрустящее слоёное тесто на сливочном масле с тёмным шоколадом."
+        }
+      }
     }
   ]
 }

@@ -1,17 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-
-const SORT_OPTIONS = [
-  { value: "default", label: "Sıralama: Standart" },
-  { value: "price-asc", label: "Qiymət: Ucuzdan bahaya" },
-  { value: "price-desc", label: "Qiymət: Bahadan ucuza" },
-];
+import { useTranslation } from "../../i18n/useTranslation";
 
 function SortDropdown({ value, onChange }) {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
 
+  const sortOptions = t.menuFilter.sortOptions;
   const selectedOption =
-    SORT_OPTIONS.find((opt) => opt.value === value) ?? SORT_OPTIONS[0];
+    sortOptions.find((opt) => opt.value === value) ?? sortOptions[0];
 
   useEffect(() => {
     const handleOutsideClick = (event) => {
@@ -40,10 +37,10 @@ function SortDropdown({ value, onChange }) {
   };
 
   return (
-    <div className="relative w-full sm:w-60" ref={dropdownRef}>
+    <div className="relative w-full sm:w-64" ref={dropdownRef}>
       <button
         type="button"
-        aria-label="Sıralama"
+        aria-label={t.menuFilter.sortAria}
         aria-expanded={isOpen}
         aria-haspopup="listbox"
         onClick={() => setIsOpen((prev) => !prev)}
@@ -69,10 +66,10 @@ function SortDropdown({ value, onChange }) {
       {isOpen && (
         <ul
           role="listbox"
-          aria-label="Sıralama seçimləri"
+          aria-label={t.menuFilter.sortAria}
           className="absolute right-0 left-0 z-30 mt-2 overflow-hidden rounded-md border border-[#d6c6b2] bg-[#fffdf9] p-1.5 shadow-lg dark:border-[#3d291e] dark:bg-[#231711]"
         >
-          {SORT_OPTIONS.map((option) => {
+          {sortOptions.map((option) => {
             const isSelected = option.value === value;
             return (
               <li key={option.value}>

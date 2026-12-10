@@ -1,8 +1,12 @@
+import { useTranslation } from "../../i18n/useTranslation";
+
 function MobileMenuButton({ isOpen, onToggle }) {
+  const { t } = useTranslation();
+
   return (
     <button
       type="button"
-      aria-label={isOpen ? "Menyunu bağla" : "Menyunu aç"}
+      aria-label={isOpen ? t.header.menuClose : t.header.menuOpen}
       aria-expanded={isOpen}
       onClick={onToggle}
       className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-[#d6c6b2] bg-[#2c1810] text-[#fffdf9] transition hover:bg-[#46291d] md:hidden dark:border-[#3d291e] dark:bg-[#d4a373] dark:text-[#1b120d] dark:hover:bg-[#e3b78b]"
