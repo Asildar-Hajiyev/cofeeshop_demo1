@@ -9,6 +9,7 @@ import {
   fetchMenuData,
   selectSelectedProduct,
 } from "./redux/slices/menuSlice";
+import { fetchNewsData } from "./redux/slices/newsSlice";
 
 function App() {
   const dispatch = useDispatch();
@@ -17,6 +18,7 @@ function App() {
 
   useEffect(() => {
     dispatch(fetchMenuData());
+    dispatch(fetchNewsData());
   }, [dispatch]);
 
   useEffect(() => {

@@ -1,16 +1,20 @@
 import axios from "axios";
 
-const baseURL = import.meta.env.VITE_API_BASE_URL || "/";
-const menuEndpoint = import.meta.env.VITE_MENU_ENDPOINT || "data/coffees.json";
+// The site reads all data from the backend API, which reads it from MongoDB.
+const rawBaseURL = import.meta.env.VITE_API_BASE_URL;
+const baseURL = !rawBaseURL || rawBaseURL === "/" ? "/api" : rawBaseURL;
 
 const api = axios.create({
   baseURL,
 });
 
-export const getCoffeesData = async () => {
-  const response = await api.get(menuEndpoint, {
-    params: { t: Date.now() },
-  });
+export const getMenuData = async () => {
+  const response = await api.get("/menu");
+  return response.data;
+};
+
+export const getNewsData = async () => {
+  const response = await api.get("/news");
   return response.data;
 };
 

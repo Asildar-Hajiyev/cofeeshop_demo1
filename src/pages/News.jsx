@@ -1,9 +1,12 @@
 import { useEffect, useState } from "react";
-import { NEWS_ITEMS, NEWS_TAGS } from "../data/newsData";
+import { useSelector } from "react-redux";
 import { useTranslation } from "../i18n/useTranslation";
+import { selectNewsItems, selectNewsTags } from "../redux/slices/newsSlice";
 
 function News() {
   const { lang, t } = useTranslation();
+  const newsTags = useSelector(selectNewsTags);
+  const newsItems = useSelector(selectNewsItems);
   const [selectedTagId, setSelectedTagId] = useState("all");
   const [activeArticle, setActiveArticle] = useState(null);
 
@@ -24,8 +27,8 @@ function News() {
 
   const filteredNews =
     selectedTagId === "all"
-      ? NEWS_ITEMS
-      : NEWS_ITEMS.filter((item) => item.tagId === selectedTagId);
+      ? newsItems
+      : newsItems.filter((item) => item.tagId === selectedTagId);
 
   const activeLocalized = activeArticle
     ? (activeArticle.translations[lang] ?? activeArticle.translations.AZE)
@@ -45,7 +48,7 @@ function News() {
         </div>
 
         <div className="flex flex-wrap gap-2">
-          {NEWS_TAGS.map((tag) => {
+          {newsTags.map((tag) => {
             const isSelected = selectedTagId === tag.id;
             return (
               <button

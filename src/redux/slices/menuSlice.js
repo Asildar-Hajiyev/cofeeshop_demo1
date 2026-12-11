@@ -1,10 +1,10 @@
 import { createAsyncThunk, createSelector, createSlice } from "@reduxjs/toolkit";
-import { getCoffeesData } from "../../services/Api";
+import { getMenuData } from "../../services/Api";
 
 export const fetchMenuData = createAsyncThunk(
   "menu/fetchMenuData",
   async () => {
-    const data = await getCoffeesData();
+    const data = await getMenuData();
     return data;
   },
   {

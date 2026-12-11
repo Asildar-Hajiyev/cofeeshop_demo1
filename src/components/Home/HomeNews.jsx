@@ -1,11 +1,13 @@
+import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
-import { NEWS_ITEMS } from "../../data/newsData";
 import { useTranslation } from "../../i18n/useTranslation";
+import { selectNewsItems } from "../../redux/slices/newsSlice";
 import Reveal from "../common/Reveal";
 
 function HomeNews() {
   const { lang, t } = useTranslation();
-  const latestNews = NEWS_ITEMS.slice(0, 3);
+  const newsItems = useSelector(selectNewsItems);
+  const latestNews = newsItems.slice(0, 3);
 
   return (
     <section className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">

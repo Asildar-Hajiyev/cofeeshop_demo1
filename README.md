@@ -60,20 +60,38 @@ npm install
 
 ```env
 VITE_APP_NAME=Coffee House
-VITE_API_BASE_URL=/
-VITE_MENU_ENDPOINT=data/coffees.json
+VITE_API_BASE_URL=/api
+MONGODB_URI="mongodb+srv://..."
+MONGODB_DB=coffee_shop
 ```
 
-3. İnkişaf serverini başladın:
+3. Statik datanı MongoDB-yə yükləyin (bir dəfə):
+
+```bash
+npm run seed:db
+```
+
+4. İnkişaf serverini başladın (API + Vite birlikdə):
 
 ```bash
 npm run dev
 ```
 
-4. Digər əmrlər:
+5. Digər əmrlər:
 
 ```bash
+npm run server   # Yalnız API serveri (http://127.0.0.1:5000)
 npm run build    # Production build (dist/)
-npm run preview  # Build olunmuş versiyanı lokal yoxlama
 npm run lint     # ESLint yoxlaması
+npm run seed:db  # Datani MongoDB-yə yenidən yüklə
 ```
+
+## API və Database
+
+Sayt bütün datanı MongoDB-dən götürür. `server/index.js` Express API-dir:
+
+- `GET /api/menu` — `categories` və `products` kolleksiyaları
+- `GET /api/news` — `newsTags` və `newsItems` kolleksiyaları
+- `GET /api/health` — database bağlantısı yoxlaması
+
+Vite `/api` sorğularını `http://127.0.0.1:5000` ünvanına yönləndirir. `dist/` varsa, API server production build-i də təqdim edir.
