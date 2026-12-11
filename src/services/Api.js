@@ -1,21 +1,14 @@
-import axios from "axios";
+import siteData from "../generated/siteData.json";
 
-// The site reads all data from the backend API, which reads it from MongoDB.
-const rawBaseURL = import.meta.env.VITE_API_BASE_URL;
-const baseURL = !rawBaseURL || rawBaseURL === "/" ? "/api" : rawBaseURL;
+// All data comes from the database, but it is pulled at build time into
+// src/generated/siteData.json (see npm run data:pull). The site makes no
+// API calls, so no endpoint exposes the data at a public URL.
 
-const api = axios.create({
-  baseURL,
-});
+export const getMenuData = async () => siteData.menu;
 
-export const getMenuData = async () => {
-  const response = await api.get("/menu");
-  return response.data;
+export const getNewsData = async () => siteData.news;
+
+export default {
+  getMenuData,
+  getNewsData,
 };
-
-export const getNewsData = async () => {
-  const response = await api.get("/news");
-  return response.data;
-};
-
-export default api;

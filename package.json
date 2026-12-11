@@ -7,6 +7,8 @@
     "dev": "concurrently -k -n api,web -c blue,green \"npm:server\" \"npm:web\"",
     "web": "vite --open",
     "server": "node server/index.js",
+    "data:pull": "node scripts/pull-data.js",
+    "prebuild": "npm run data:pull",
     "build": "vite build",
     "lint": "eslint .",
     "seed:db": "node scripts/seed-mongodb.js",

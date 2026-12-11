@@ -1,5 +1,5 @@
 // Loads all static site data into MongoDB.
-// Menu: public/data/coffees.json — News: src/data/newsData.js
+// Menu: scripts/data/coffees.json — News: src/data/newsData.js
 // Usage: npm run seed:db
 // Env: MONGODB_URI, MONGODB_DB (default: coffee_shop)
 
@@ -20,7 +20,7 @@ const main = async () => {
   }
 
   const menu = JSON.parse(
-    await readFile(path.join(root, "public/data/coffees.json"), "utf8"),
+    await readFile(path.join(root, "scripts/data/coffees.json"), "utf8"),
   );
 
   const client = new MongoClient(uri);

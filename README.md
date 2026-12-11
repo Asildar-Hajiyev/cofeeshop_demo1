@@ -12,7 +12,7 @@ Müasir, mobil-yönümlü (**mobile-first**) və responsive **Coffee House** veb
   - **Filtrasiya və Axtarış:** Database-dən gələn kateqoriyalar (`Hamısı`, `Espresso`, `Südlü qəhvələr`, `Soyuq qəhvələr`, `Xüsusi`, `Çay & Matcha`, `Şirniyyatlar`), ada/təsvirə görə axtarış və qiymətə görə sıralama.
   - **Məhsul Detalları Modalı:** Kart üzərinə kliklədikdə açılan şəkilli detal pəncərəsi (ölçü, mövcudluq və qiymət).
 - **Əlavə Səhifələr:** Kateqoriya filtrli **Xəbərlər** (`/news`), **Haqqımızda** (`/about`) və əlaqə formlu **Əlaqə** (`/contact`).
-- **Mərkəzi State İdarəsi:** Menyu və xəbər məlumatları API-dən bir dəfə çəkilir və Redux Toolkit (`menuSlice`, `newsSlice`) üzərindən bütün səhifələrdə paylaşılır.
+- **Mərkəzi State İdarəsi:** Menyu və xəbər məlumatları bir dəfə yüklənir və Redux Toolkit (`menuSlice`, `newsSlice`) üzərindən bütün səhifələrdə paylaşılır.
 
 ## Texnologiyalar
 
@@ -29,10 +29,11 @@ Müasir, mobil-yönümlü (**mobile-first**) və responsive **Coffee House** veb
 
 ```text
 ├── public/
-│   ├── data/coffees.json       # Seed mənbəyi (sayt artıq onu fetch etmir)
 │   └── images/                 # Məhsul şəkilləri
 ├── scripts/
-│   └── seed-mongodb.js         # Statik datanı MongoDB-yə yükləyir
+│   ├── data/coffees.json       # Menyu seed mənbəyi (public deyil)
+│   ├── seed-mongodb.js         # Statik datanı MongoDB-yə yükləyir
+│   └── pull-data.js            # Databasedən datanı build üçün çəkir
 ├── server/
 │   ├── env.js                  # .env oxuyur, MONGODB_URI və MONGODB_DB verir
 │   └── index.js                # Express API (/api/menu, /api/news, /api/health)
@@ -47,14 +48,16 @@ Müasir, mobil-yönümlü (**mobile-first**) və responsive **Coffee House** veb
 │   │   ├── Products/           # Məhsul kartları, siyahı və detal modalı
 │   │   └── common/             # Ortaq UI köməkçiləri (Reveal)
 │   ├── data/newsData.js        # Xəbər seed mənbəyi
+│   ├── generated/siteData.json # Databasedən çəkilmiş data (build zamanı)
 │   ├── i18n/                   # AZE / ENG / РУС tərcümələri
 │   ├── pages/                  # Home, Products (/menu), News, About, Contact
 │   ├── redux/
 │   │   ├── slices/             # menuSlice, newsSlice
 │   │   └── store.js
 │   ├── routes/                 # React Router konfiqurasiyası
-│   └── services/               # Axios API servisi (Api.js)
+│   └── services/               # Data servisi (Api.js, generated datanı oxuyur)
 ├── .env.example                # Mühit dəyişənləri şablonu
+├── vercel.json                 # Vercel build və SPA route ayarları
 ├── vite.config.js              # /api proxy → http://127.0.0.1:5000
 └── package.json
 ```
@@ -94,16 +97,17 @@ Sayt: `http://localhost:5173` — API: `http://127.0.0.1:5000`
 5. Digər əmrlər:
 
 ```bash
-npm run server   # Yalnız API serveri (http://127.0.0.1:5000)
-npm run web      # Yalnız Vite
-npm run build    # Production build (dist/)
-npm run lint     # ESLint yoxlaması
-npm run seed:db  # Datani MongoDB-yə yenidən yüklə
+npm run server     # Yalnız API serveri (http://127.0.0.1:5000, lokal test üçün)
+npm run web        # Yalnız Vite
+npm run data:pull  # Databasedən datanı src/generated/siteData.json faylına çək
+npm run build      # data:pull + production build (dist/)
+npm run lint       # ESLint yoxlaması
+npm run seed:db    # Datani MongoDB-yə yenidən yüklə
 ```
 
-`npm run build` sonrası `npm run server` `dist/` qovluğunu də təqdim edir.
+`npm run build` əvvəl `data:pull` işlədir. Ona görə `dist/` həmişə databasedəki son datanı daşıyır. `npm run server` `dist/` qovluğunu də təqdim edir.
 
-## API və Database
+## Database
 
 Database adı: `coffee_shop`. Kolleksiyalar:
 
@@ -112,13 +116,25 @@ Database adı: `coffee_shop`. Kolleksiyalar:
 - `newsTags` — xəbər kateqoriyaları
 - `newsItems` — xəbərlər
 
-API endpoint-ləri:
+## Data necə gəlir
 
-- `GET /api/menu` — `categories` və `products`
-- `GET /api/news` — `newsTags` və `newsItems`
-- `GET /api/health` — database bağlantısı yoxlaması
+Sayt brauzerdə API çağırmır. `npm run data:pull` databasedən bütün datanı çəkir və `src/generated/siteData.json` faylına yazır. Build bu faylı JS bundle-a daxil edir.
 
-Vite `/api` sorğularını `http://127.0.0.1:5000` ünvanına yönləndirir.
+Nəticə: production-da `/api/...` ünvanı və açıq JSON faylı yoxdur. Ona görə həmin ünvanla datanı görmək olmur.
+
+Lokal inkişaf üçün `server/index.js` Express API-si qalır (`/api/menu`, `/api/news`, `/api/health`). O yalnız `127.0.0.1:5000` ünvanında dinləyir və deploy olunmur.
+
+Qeyd: data brauzerə çatdığı üçün JS bundle içində görünə bilər. Heç bir üsul brauzerə göndərilən datanı tam gizlədə bilməz.
+
+## Vercel-də deploy
+
+1. Layihəni Vercel-ə bağlayın.
+2. **Environment Variables** bölməsində əlavə edin:
+   - `MONGODB_URI` — Atlas bağlantı ünvanı
+   - `MONGODB_DB` — `coffee_shop`
+3. Deploy edin. Vercel `npm run build` işlədir; build əvvəl datanı databasedən çəkir.
+
+`vercel.json` build əmrini, `dist` qovluğunu və SPA route-larını (`/menu`, `/news` və s.) tənzimləyir.
 
 ## Qeydlər
 
