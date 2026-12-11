@@ -1,6 +1,6 @@
 # Coffee House — Kofe Şop Veb Tətbiqi
 
-Müasir, mobil-yönümlü (**mobile-first**) və responsive **Coffee House** veb layihəsi. React, Vite, Tailwind CSS v4, Redux Toolkit və React Router üzərində qurulub.
+Müasir, mobil-yönümlü (**mobile-first**) və responsive **Coffee House** veb layihəsi. React, Vite, Tailwind CSS v4, Redux Toolkit və React Router üzərində qurulub. Bütün məlumat (menyu və xəbərlər) MongoDB-dən gəlir.
 
 ## Xüsusiyyətlər
 
@@ -9,10 +9,10 @@ Müasir, mobil-yönümlü (**mobile-first**) və responsive **Coffee House** veb
 - **Ana Səhifə:** Ken Burns animasiyalı Hero bloku, üstünlüklər zolağı, Haqqımızda bölməsi, Populyar Məhsullar karuseli, kateqoriyalara bölünmüş məhsullar, Barista tövsiyəsi və son xəbərlər (`IntersectionObserver` scroll animasiyaları ilə).
 - **Menyu (`/menu`):**
   - **Swiper Karusel:** Mobildə 1, planşetdə 2, desktopda 4 kart, sonsuz dövr (`loop`), autoplay və alt indikator animasiyası.
-  - **Filtrasiya və Axtarış:** JSON-dan gələn kateqoriyalar (`Hamısı`, `Espresso`, `Südlü qəhvələr`, `Soyuq qəhvələr`, `Xüsusi`, `Çay & Matcha`, `Şirniyyatlar`), ada/təsvirə görə axtarış və qiymətə görə sıralama.
+  - **Filtrasiya və Axtarış:** Database-dən gələn kateqoriyalar (`Hamısı`, `Espresso`, `Südlü qəhvələr`, `Soyuq qəhvələr`, `Xüsusi`, `Çay & Matcha`, `Şirniyyatlar`), ada/təsvirə görə axtarış və qiymətə görə sıralama.
   - **Məhsul Detalları Modalı:** Kart üzərinə kliklədikdə açılan şəkilli detal pəncərəsi (ölçü, mövcudluq və qiymət).
 - **Əlavə Səhifələr:** Kateqoriya filtrli **Xəbərlər** (`/news`), **Haqqımızda** (`/about`) və əlaqə formlu **Əlaqə** (`/contact`).
-- **Mərkəzi State İdarəsi:** Menyu məlumatları Axios ilə bir dəfə çəkilir və Redux Toolkit (`menuSlice`) üzərindən bütün səhifələrdə paylaşılır.
+- **Mərkəzi State İdarəsi:** Menyu və xəbər məlumatları API-dən bir dəfə çəkilir və Redux Toolkit (`menuSlice`, `newsSlice`) üzərindən bütün səhifələrdə paylaşılır.
 
 ## Texnologiyalar
 
@@ -22,13 +22,20 @@ Müasir, mobil-yönümlü (**mobile-first**) və responsive **Coffee House** veb
 - **React Router DOM v7**
 - **Axios**
 - **Swiper**
+- **Express 5** (API server)
+- **MongoDB** (`mongodb` driver, MongoDB Atlas)
 
 ## Qovluq Strukturu
 
 ```text
 ├── public/
-│   ├── data/coffees.json       # Kateqoriya və məhsul datası
+│   ├── data/coffees.json       # Seed mənbəyi (sayt artıq onu fetch etmir)
 │   └── images/                 # Məhsul şəkilləri
+├── scripts/
+│   └── seed-mongodb.js         # Statik datanı MongoDB-yə yükləyir
+├── server/
+│   ├── env.js                  # .env oxuyur, MONGODB_URI və MONGODB_DB verir
+│   └── index.js                # Express API (/api/menu, /api/news, /api/health)
 ├── src/
 │   ├── assets/                 # Logo və statik resurslar
 │   ├── components/
@@ -39,12 +46,16 @@ Müasir, mobil-yönümlü (**mobile-first**) və responsive **Coffee House** veb
 │   │   ├── PopularCarousel/    # Populyar məhsullar Swiper karuseli
 │   │   ├── Products/           # Məhsul kartları, siyahı və detal modalı
 │   │   └── common/             # Ortaq UI köməkçiləri (Reveal)
-│   ├── data/                   # Xəbərlər datası
+│   ├── data/newsData.js        # Xəbər seed mənbəyi
+│   ├── i18n/                   # AZE / ENG / РУС tərcümələri
 │   ├── pages/                  # Home, Products (/menu), News, About, Contact
-│   ├── redux/                  # Redux store və menuSlice
+│   ├── redux/
+│   │   ├── slices/             # menuSlice, newsSlice
+│   │   └── store.js
 │   ├── routes/                 # React Router konfiqurasiyası
-│   └── services/               # Axios API servisi
+│   └── services/               # Axios API servisi (Api.js)
 ├── .env.example                # Mühit dəyişənləri şablonu
+├── vite.config.js              # /api proxy → http://127.0.0.1:5000
 └── package.json
 ```
 
@@ -56,16 +67,17 @@ Müasir, mobil-yönümlü (**mobile-first**) və responsive **Coffee House** veb
 npm install
 ```
 
-2. `.env.example` faylını `.env` kimi kopyalayın (lazım gəldikdə dəyərləri yeniləyin):
+2. `.env.example` faylını `.env` kimi kopyalayın və `MONGODB_URI` dəyərini öz Atlas bağlantı ünvanınızla doldurun:
 
 ```env
 VITE_APP_NAME=Coffee House
 VITE_API_BASE_URL=/api
-MONGODB_URI="mongodb+srv://..."
+
+MONGODB_URI="mongodb+srv://<istifadeci>:<sifre>@<cluster>/"
 MONGODB_DB=coffee_shop
 ```
 
-3. Statik datanı MongoDB-yə yükləyin (bir dəfə):
+3. Statik datanı MongoDB-yə yükləyin (bir dəfə, sonra təkrar işlətmək dublikat yaratmır):
 
 ```bash
 npm run seed:db
@@ -77,21 +89,39 @@ npm run seed:db
 npm run dev
 ```
 
+Sayt: `http://localhost:5173` — API: `http://127.0.0.1:5000`
+
 5. Digər əmrlər:
 
 ```bash
 npm run server   # Yalnız API serveri (http://127.0.0.1:5000)
+npm run web      # Yalnız Vite
 npm run build    # Production build (dist/)
 npm run lint     # ESLint yoxlaması
 npm run seed:db  # Datani MongoDB-yə yenidən yüklə
 ```
 
+`npm run build` sonrası `npm run server` `dist/` qovluğunu də təqdim edir.
+
 ## API və Database
 
-Sayt bütün datanı MongoDB-dən götürür. `server/index.js` Express API-dir:
+Database adı: `coffee_shop`. Kolleksiyalar:
 
-- `GET /api/menu` — `categories` və `products` kolleksiyaları
-- `GET /api/news` — `newsTags` və `newsItems` kolleksiyaları
+- `categories` — kateqoriyalar
+- `products` — məhsullar
+- `newsTags` — xəbər kateqoriyaları
+- `newsItems` — xəbərlər
+
+API endpoint-ləri:
+
+- `GET /api/menu` — `categories` və `products`
+- `GET /api/news` — `newsTags` və `newsItems`
 - `GET /api/health` — database bağlantısı yoxlaması
 
-Vite `/api` sorğularını `http://127.0.0.1:5000` ünvanına yönləndirir. `dist/` varsa, API server production build-i də təqdim edir.
+Vite `/api` sorğularını `http://127.0.0.1:5000` ünvanına yönləndirir.
+
+## Qeydlər
+
+- Seed skripti `id` sahəsi üzrə unikal index qurur və `upsert` edir, ona görə təkrar işlətmək təhlükəsizdir.
+- Windows-da DNS SRV xətası (`querySrv ECONNREFUSED`) olarsa, skript və server ictimai DNS (`8.8.8.8`, `1.1.1.1`) istifadə edir.
+- `.env` faylını git-ə əlavə etməyin.
